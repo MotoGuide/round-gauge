@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.bluetooth.*;
 import android.bluetooth.le.*;
 import android.content.Context;
+import android.os.Build;
 import android.os.Handler;
 import android.os.ParcelUuid;
 import java.util.*;
@@ -88,7 +89,14 @@ final class GaugeLink {
             packet = packet(flags, l.data, l.at, n);
             l.at += n;
         } else return;
-        busy = gatt.writeCharacteristic(stream, packet, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothStatusCodes.SUCCESS;
+        // fork：writeCharacteristic(characteristic, value, writeType) 是 API 33 新增，Android 12 走旧接口
+        if (Build.VERSION.SDK_INT >= 33) {
+            busy = gatt.writeCharacteristic(stream, packet, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothStatusCodes.SUCCESS;
+        } else {
+            stream.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+            stream.setValue(packet);
+            busy = gatt.writeCharacteristic(stream);
+        }
         if (!busy) drop("Bluetooth write failed");
     }
 

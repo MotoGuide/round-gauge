@@ -5,10 +5,10 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "dev.roundgauge.map"
-        minSdk = 33
+        minSdk = 32   // fork：原版 33，放宽到 Android 12 以兼容 MuMu 模拟器（v0.1-android12 起）
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.1-android12"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

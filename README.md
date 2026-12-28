@@ -2,7 +2,7 @@
 
 原项目 Round Gauge 的 `phone/` 目录（Android 配套 App），仅收录手机端源码，用于 GitHub Actions 构建安装包。
 
-- **系统要求**：Android 13+（minSdk 33 / targetSdk 36），版本 0.1
+- **系统要求**：Android 12+（fork 将 minSdk 从 33 放宽到 32 兼容 MuMu 模拟器；原版要求 13+），版本 0.1-android12
 - **作用**：BLE 连接 Round Gauge 圆屏仪表（Waveshare ESP32-S3-Touch-AMOLED-1.75 固件），推送手机定位、读取 Google Maps 通知里的转向指令（中英文）、SD 卡无地图时从 OpenFreeMap 拉取瓦片经 BLE 下发给仪表；内置 Demo drive 演示路线
 - **代码**：纯 Java，零第三方依赖
 
